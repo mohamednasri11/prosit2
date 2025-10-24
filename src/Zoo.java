@@ -1,29 +1,45 @@
-public class ZooManagement {
-    public static void main(String[] args) {
+public class Zoo {
+    private String nom;
+    private Animal[] animals;
+    private int nbAnimals; // compteur
 
-        Animal lion = new Animal("Felidae", "Simba", 5, true);
-        Animal elephant = new Animal("Elephantidae", "Dumbo", 10, true);
-        Animal crocodile = new Animal("Crocodylidae", "Kroko", 7, false);
-
-
-        Zoo myZoo = new Zoo("Parc Animalier ESPRIT", "Tunis", 20);
-
-
-        myZoo.addAnimal(lion);
-        myZoo.addAnimal(elephant);
-        myZoo.addAnimal(crocodile);
+    public Zoo(String nom, int capacite) {
+        this.nom = nom;
+        this.animals = new Animal[capacite];
+        this.nbAnimals = 0;
+    }
 
 
-        myZoo.displayZoo();
-
-
-        System.out.println("\nAffichage via toString():");
-        System.out.println(myZoo);
-
-
-        System.out.println("\nAnimaux (détails) :");
-        for (Animal a : myZoo.getAnimals()) {
-            System.out.println(a);
+    public boolean ajouterAnimal(Animal a) {
+        if (nbAnimals < animals.length) {
+            animals[nbAnimals] = a;
+            nbAnimals++;
+            return true; // ajout réussi
+        } else {
+            System.out.println(" Le zoo est plein, impossible d'ajouter : " + a.getNom());
+            return false; // échec
         }
+    }
+
+
+    public void afficherAnimaux() {
+        if (nbAnimals == 0) {
+            System.out.println("Le zoo ne contient aucun animal.");
+        } else {
+            System.out.println("Animaux dans le zoo " + nom + " :");
+            for (int i = 0; i < nbAnimals; i++) {
+                System.out.println("- " + animals[i]);
+            }
+        }
+    }
+
+
+    public Animal chercherAnimal(String nom) {
+        for (int i = 0; i < nbAnimals; i++) {
+            if (animals[i].getNom().equalsIgnoreCase(nom)) {
+                return animals[i];
+            }
+        }
+        return null; // pas trouvé
     }
 }
